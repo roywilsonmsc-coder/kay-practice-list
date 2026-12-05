@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kay and Roy's practice list</title>
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
+<meta name="theme-color" content="#262626">
+<meta name="color-scheme" content="dark">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#262626;
+  --ink:#c3c1ba;
+  --heading:#faf8f1;
+  --mut:#b7b5a6;
+  --card:#2e2e2b;
+  --line:#494842;
+  --acc:#ff8200;
+  --acc-soft:#e67e54;
+  --acc-ink:#1b110c;
+  --solid:#3dcc7a;
+  --mid:#e8c25a;
+  --low:#f14444;
+  --none:#8a887c;
+  --well:#1a1813;
+}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Geist",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:28px 18px 16px;max-width:760px;margin:auto}
+h1{margin:0 0 6px;font-size:1.9rem;color:var(--heading);letter-spacing:-.02em}
+.sub{margin:0;color:var(--mut)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.btn,button{font:inherit;border:1px solid var(--line);color:var(--heading);background:var(--card);border-radius:8px;padding:8px 16px;text-decoration:none;cursor:pointer}
+.btn:hover,button:hover{border-color:var(--acc-soft)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+button[aria-pressed=true],.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+.sort{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0;color:var(--mut);font-size:.9rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+main{max-width:760px;margin:auto;padding:0 14px 30px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.card{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:12px 14px}
+.card.solid{border-left-color:var(--solid)}.card.mid{border-left-color:var(--mid)}.card.low{border-left-color:var(--low)}
+.pos{grid-row:1/3;align-self:start;width:30px;height:30px;border-radius:50%;background:var(--well);color:var(--acc);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:.9rem}
+h2{margin:0;font-size:1.1rem;color:var(--heading)}h2 a{color:inherit;text-decoration-color:var(--acc);}
+.meta{margin:2px 0 0;color:var(--mut);font-size:.88rem}.lvl{color:var(--acc-soft)}
+.meter{grid-column:2;height:8px;background:var(--well);border-radius:9px;overflow:hidden;margin-top:8px}
+.meter span{display:block;height:100%;border-radius:9px}.meter .solid{background:var(--solid)}.meter .mid{background:var(--mid)}.meter .low{background:var(--low)}
+.sc{grid-column:2;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:.9rem}.sc b{font-size:1.15rem;color:var(--heading)}.sc em{font-style:normal;color:var(--mut)}.st{font-style:normal;color:var(--mid);letter-spacing:1px}
+.card.none{opacity:.85}
+.how{margin:22px 0 0;padding:14px 16px;background:var(--well);border:1px solid var(--line);border-radius:8px;font-size:.88rem;color:var(--mut)}
+.how b{color:var(--heading)}
+footer{max-width:760px;margin:auto;padding:0 18px 36px;color:var(--mut);font-size:.8rem}
+footer a{color:var(--acc-soft)}
+[hidden]{display:none !important}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--heading);line-height:1.1}
+.stat span{color:var(--mut);font-size:.78rem}
+.stat.solid b{color:var(--solid)}.stat.mid b{color:var(--mid)}.stat.low b{color:var(--low)}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 14px 10px;margin:0 0 12px}
+.chart-card h2{font-size:1.05rem;margin:0 0 2px}
+.chart-sub{margin:0 0 10px;color:var(--mut);font-size:.88rem}
+.chart-wrap{position:relative;height:260px}
+.chart-wrap.tall{height:300px}
+.empty-note{margin:8px 0 0;color:var(--mut);font-size:.88rem}
+@media (max-width:560px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .chart-wrap{height:220px}
+}
+</style></head><body>
+<header>
+<h1>Kay and Roy's practice list</h1>
+<p class="sub">25 dances for Roy &amp; Kay · scores as of 5 December 2026</p>
+<div class="btns"><a class="btn primary" href="https://music.youtube.com/playlist?list=PLPPU_8ct9Nas" target="_blank" rel="noopener">▶ Play the playlist</a></div>
+<div class="tabs" role="tablist" aria-label="Practice list sections">
+<button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true">The list</button>
+<button type="button" role="tab" id="tab-progress" aria-controls="panel-progress" aria-selected="false">Progress</button>
+</div>
+<div class="sort" id="sort-row" role="group" aria-label="Sort"><span>Sort by</span>
+<button id="b-pos" aria-pressed="true">List order</button><button id="b-hi" aria-pressed="false">Strongest first</button><button id="b-lo" aria-pressed="false">Weakest first</button></div>
+</header>
+<main>
+<section id="panel-list" role="tabpanel" aria-labelledby="tab-list">
+<ol id="list">
+<li class="card solid" data-pos="1" data-score="95" data-name="can&#x27;t stop won&#x27;t stop">
+<span class="pos">1</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D3D67JBQNSKGS2H" target="_blank" rel="noopener">Can&#x27;t Stop Won&#x27;t Stop</a></h2>
+<p class="meta">Mark Paulino and Rob Fowler</p>
+<p class="meta">♪ Let The Good Times Roll · MILES · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card mid" data-pos="2" data-score="74" data-name="party in the hills">
+<span class="pos">2</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J5825D65K6BM" target="_blank" rel="noopener">Party In The Hills</a></h2>
+<p class="meta">Fred Whitehouse, Shane McKeever and Joey Warren</p>
+<p class="meta">♪ Come To Brazil · Why Don&#x27;t We · <span class="lvl">Advanced</span></p></div>
+<div class="meter"><span class="mid" style="width:74%"></span></div><div class="sc"><b>74</b><em>Getting there</em> <i class="st" aria-label="3 of 5 stars">★★★☆☆</i></div></li>
+<li class="card solid" data-pos="3" data-score="95" data-name="infectious">
+<span class="pos">3</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J58K8QDSQ25R" target="_blank" rel="noopener">Infectious</a></h2>
+<p class="meta">Satu Ketellapper and EWS Winson</p>
+<p class="meta">♪ Infectious (feat. Snoop Dogg) · Charlie Wilson · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="4" data-score="95" data-name="descarada">
+<span class="pos">4</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J5FMBH36D88K" target="_blank" rel="noopener">Descarada</a></h2>
+<p class="meta">Joey Warren</p>
+<p class="meta">♪ Descarada (Dance) · Pitbull, Vybz Kartel · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="5" data-score="95" data-name="shady">
+<span class="pos">5</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J56MM4977MKD" target="_blank" rel="noopener">Shady</a></h2>
+<p class="meta">Darren Bailey, Fred Whitehouse and Amy Glass Bailey</p>
+<p class="meta">♪ Shady (feat. Nile Rodgers &amp; Sam Sparro) · Adam Lambert · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="6" data-score="95" data-name="cyber drop">
+<span class="pos">6</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J58QF4C4QJCR" target="_blank" rel="noopener">Cyber Drop</a></h2>
+<p class="meta">Fred Whitehouse and Shane McKeever</p>
+<p class="meta">♪ Drop It to the Floor (feat. Nuz Ngatai) · Fletcher Kirkman · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="7" data-score="95" data-name="fantasia fusion">
+<span class="pos">7</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J5C57CH46G3R" target="_blank" rel="noopener">Fantasia Fusion</a></h2>
+<p class="meta">Fred Whitehouse and Shane McKeever</p>
+<p class="meta">♪ BAMBA · Tiago Raul · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="8" data-score="92" data-name="edamame">
+<span class="pos">8</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J597SBHGN79C" target="_blank" rel="noopener">Edamame</a></h2>
+<p class="meta">Rebecca Lee</p>
+<p class="meta">♪ edamame (feat. Rich Brian) · bbno$ · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:92%"></span></div><div class="sc"><b>92</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="9" data-score="95" data-name="in the six">
+<span class="pos">9</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J57KH6NR49N9" target="_blank" rel="noopener">In The Six</a></h2>
+<p class="meta">Shane McKeever and Joey Warren</p>
+<p class="meta">♪ Body (feat. brando) · Loud Luxury · <span class="lvl">Advanced</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card none" data-pos="10" data-score="-1" data-name="matter of time">
+<span class="pos">10</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D47K25HBNHB3BD6" target="_blank" rel="noopener">Matter Of Time</a></h2>
+<p class="meta">Jeni Bradshaw</p>
+<p class="meta">♪ MATTER OF TIME · Graham Barham · <span class="lvl">Advanced</span></p></div>
+<div class="meter"><span style="width:0"></span></div><div class="sc"><b>–</b><em>Not rated yet</em></div></li>
+<li class="card mid" data-pos="11" data-score="72" data-name="cyber remix">
+<span class="pos">11</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J58DJKMKNFH6" target="_blank" rel="noopener">Cyber Remix</a></h2>
+<p class="meta">Fred Whitehouse and Shane McKeever</p>
+<p class="meta">♪ Take You Dancing (R3HAB Remix) · Jason Derulo · <span class="lvl">Advanced</span></p></div>
+<div class="meter"><span class="mid" style="width:72%"></span></div><div class="sc"><b>72</b><em>Getting there</em> <i class="st" aria-label="3 of 5 stars">★★★☆☆</i></div></li>
+<li class="card mid" data-pos="12" data-score="72" data-name="banana boat">
+<span class="pos">12</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D3N8Q9Q3QGQSJ37" target="_blank" rel="noopener">Banana Boat</a></h2>
+<p class="meta">Paige Glickman and Kiley Faulkner</p>
+<p class="meta">♪ Don&#x27;t Wanna Go Home · Jason Derulo · <span class="lvl">Advanced</span></p></div>
+<div class="meter"><span class="mid" style="width:72%"></span></div><div class="sc"><b>72</b><em>Getting there</em> <i class="st" aria-label="3 of 5 stars">★★★☆☆</i></div></li>
+<li class="card solid" data-pos="13" data-score="95" data-name="6&#x27;s to 9&#x27;s">
+<span class="pos">13</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J59G4689R3F9" target="_blank" rel="noopener">6&#x27;s to 9&#x27;s</a></h2>
+<p class="meta">Scott Blevins and Jo Thompson Szymanski</p>
+<p class="meta">♪ 6&#x27;s to 9&#x27;s (feat. Rationale) · Big Wild · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="14" data-score="95" data-name="cherry bottom boom">
+<span class="pos">14</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J5946D6GH967" target="_blank" rel="noopener">Cherry Bottom Boom</a></h2>
+<p class="meta">Rick Dominguez, Adia Nuno and Jonno Liberman</p>
+<p class="meta">♪ U Gurl · Walker Hayes · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="15" data-score="95" data-name="feet don&#x27;t fail me now">
+<span class="pos">15</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J5DJSD4QCQCG" target="_blank" rel="noopener">Feet Don&#x27;t Fail Me Now</a></h2>
+<p class="meta">Peter Metelnick</p>
+<p class="meta">♪ Hillbilly Shoes · Montgomery Gentry · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="16" data-score="95" data-name="somewhere with you">
+<span class="pos">16</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J5FHSJHK69JM" target="_blank" rel="noopener">Somewhere With You</a></h2>
+<p class="meta">Junior Willis and Scott Schrank</p>
+<p class="meta">♪ Somewhere With You · Kenny Chesney · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card mid" data-pos="17" data-score="78" data-name="i&#x27;m fabulous!">
+<span class="pos">17</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J59FF795N7QB" target="_blank" rel="noopener">I&#x27;m Fabulous!</a></h2>
+<p class="meta">Rebecca Lee, Debbie Rushton, Jean-Pierre Madge and Niels Poulsen</p>
+<p class="meta">♪ Fabulous · C.U.T. · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="mid" style="width:78%"></span></div><div class="sc"><b>78</b><em>Getting there</em> <i class="st" aria-label="4 of 5 stars">★★★★☆</i></div></li>
+<li class="card solid" data-pos="18" data-score="92" data-name="dai dai">
+<span class="pos">18</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D4F3RSGFCNGG92S" target="_blank" rel="noopener">Dai Dai</a></h2>
+<p class="meta">Steve Rutter and Claire Rutter</p>
+<p class="meta">♪ Dai Dai · Shakira, Burna Boy · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:92%"></span></div><div class="sc"><b>92</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card mid" data-pos="19" data-score="73" data-name="let it out">
+<span class="pos">19</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J56SCS8JCM7S" target="_blank" rel="noopener">Let It Out</a></h2>
+<p class="meta">Rachael McEnaney-White</p>
+<p class="meta">♪ Let It Out (feat. Snoop Dogg) · Charlie Wilson · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="mid" style="width:73%"></span></div><div class="sc"><b>73</b><em>Getting there</em> <i class="st" aria-label="3 of 5 stars">★★★☆☆</i></div></li>
+<li class="card solid" data-pos="20" data-score="95" data-name="no stress">
+<span class="pos">20</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J5735NCJG27F" target="_blank" rel="noopener">No Stress</a></h2>
+<p class="meta">Shane McKeever</p>
+<p class="meta">♪ Mama (feat. William Singe) · Jonas Blue · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="21" data-score="92" data-name="seaside">
+<span class="pos">21</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D4599DQ2RQF7DD3" target="_blank" rel="noopener">Seaside</a></h2>
+<p class="meta">Gary O&#x27;Reilly</p>
+<p class="meta">♪ Seaside · Diane Warren, Rita Ora, Sofía Reyes &amp; Reik · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:92%"></span></div><div class="sc"><b>92</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="22" data-score="95" data-name="sweet portland dreams">
+<span class="pos">22</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D3SQJNN43HDKN7K" target="_blank" rel="noopener">Sweet Portland Dreams</a></h2>
+<p class="meta">Niels Poulsen, Amy Glass Bailey, Guyton Mundy, Jean-Pierre Madge, Simon Ward and Rebecca Lee</p>
+<p class="meta">♪ Sweet Dreams (Are Made of This) · Eurythmics · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="23" data-score="98" data-name="everyone needs a hero">
+<span class="pos">23</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J59J9BKD7BK7" target="_blank" rel="noopener">Everyone Needs a Hero</a></h2>
+<p class="meta">Roy Verdonk, Grace David and Jef Camps</p>
+<p class="meta">♪ Holding Out for a Hero · Adam Lambert · <span class="lvl">Intermediate</span></p></div>
+<div class="meter"><span class="solid" style="width:98%"></span></div><div class="sc"><b>98</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="24" data-score="92" data-name="feel good friday">
+<span class="pos">24</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J5C7R33R6MC4" target="_blank" rel="noopener">Feel Good Friday</a></h2>
+<p class="meta">Simon Ward</p>
+<p class="meta">♪ Healing Hands · Elton John · <span class="lvl">Advanced</span></p></div>
+<div class="meter"><span class="solid" style="width:92%"></span></div><div class="sc"><b>92</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+<li class="card solid" data-pos="25" data-score="95" data-name="tiptoe">
+<span class="pos">25</span>
+<div class="main"><h2><a href="https://bootstepper.com/dances/D36J577GQCHCC2H" target="_blank" rel="noopener">TipToe</a></h2>
+<p class="meta">Fred Whitehouse</p>
+<p class="meta">♪ Tip Toe (feat. French Montana) · Jason Derulo · <span class="lvl">Advanced</span></p></div>
+<div class="meter"><span class="solid" style="width:95%"></span></div><div class="sc"><b>95</b><em>Solid</em> <i class="st" aria-label="5 of 5 stars">★★★★★</i></div></li>
+</ol>
+<p class="how"><b>How the score works:</b> it's the estimated chance we'd recall the dance today (0–100), worked out from how long it's been since each dance was last marked as learned/practised, using the spaced-repetition (FSRS-6) memory curve; 80+ is Solid, 50–79 Getting there, under 50 Needs work, and dances with no history yet show as not rated. Stars: 90+ = 5, 75+ = 4, 60+ = 3, 40+ = 2, otherwise 1. No Kay practice ratings have been logged yet, so for now every score simply reflects time since the dance was marked learned; log a practice and its score goes back up.</p>
+</section>
+<section id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+<div class="stats" aria-label="Today's score bands">
+<div class="stat solid"><b>19</b><span>Solid (80+)</span></div>
+<div class="stat mid"><b>5</b><span>Getting there</span></div>
+<div class="stat low"><b>0</b><span>Needs work</span></div>
+<div class="stat"><b>1</b><span>Not rated yet</span></div>
+</div>
+<figure class="chart-card">
+<h2>Solid dances over time</h2>
+<p class="chart-sub">Nominal count of dances scoring 80 or more each day</p>
+<div class="chart-wrap"><canvas id="c-strong" role="img" aria-label="Line chart of how many Kay list dances were Solid on each day, with a forecast if nothing is practised again."></canvas></div>
+</figure>
+<figure class="chart-card">
+<h2>Dances by state over time</h2>
+<p class="chart-sub">How the list splits between Solid, Getting there, Needs work, and not rated</p>
+<div class="chart-wrap"><canvas id="c-states" role="img" aria-label="Stacked area chart of Kay list dances in each score band over time."></canvas></div>
+</figure>
+<figure class="chart-card">
+<h2>Practice and learned dates</h2>
+<p class="chart-sub">19 Kay practice ratings so far.</p>
+<div class="chart-wrap"><canvas id="c-reviews" role="img" aria-label="Bar chart of Kay practice reviews and dances marked learned each day."></canvas></div>
+</figure>
+<figure class="chart-card">
+<h2>Kay rating mix</h2>
+<p class="chart-sub">Again, Hard, Good and Easy ratings from Kay practice sessions</p>
+<div class="chart-wrap"><canvas id="c-ratings" role="img" aria-label="Doughnut chart of Kay practice rating mix."></canvas></div>
+
+</figure>
+<figure class="chart-card">
+<h2>Upcoming: leaving Solid</h2>
+<p class="chart-sub">If nothing is practised again, when today’s Solid dances drop below 80</p>
+<div class="chart-wrap tall"><canvas id="c-upcoming" role="img" aria-label="Bar chart of how many days each currently Solid dance stays Solid without more practice."></canvas></div>
+<ul class="how" style="margin-top:10px"><li><b>Dai Dai</b> (92) — drops below Solid on 9 Dec (4 days)</li><li><b>Edamame</b> (92) — drops below Solid on 9 Dec (4 days)</li><li><b>Feel Good Friday</b> (92) — drops below Solid on 9 Dec (4 days)</li><li><b>Seaside</b> (92) — drops below Solid on 9 Dec (4 days)</li><li><b>6&#x27;s to 9&#x27;s</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>Can&#x27;t Stop Won&#x27;t Stop</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>Cherry Bottom Boom</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>Cyber Drop</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>Descarada</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>Fantasia Fusion</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>Feet Don&#x27;t Fail Me Now</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>In The Six</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>Infectious</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>No Stress</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>Shady</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>Somewhere With You</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>Sweet Portland Dreams</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>TipToe</b> (95) — drops below Solid on 13 Dec (8 days)</li><li><b>Everyone Needs a Hero</b> (98) — drops below Solid on 3 Jan (29 days)</li></ul>
+</figure>
+<p class="how"><b>What “strong” means:</b> the same as Solid on the list — a score of 80 or more, which is the estimated chance we’d recall the dance that day (0–100) from the FSRS-6 memory curve. The first chart is the nominal count (how many dances were strong that day), not a percentage. Until a Kay practice is logged, scores follow the date each dance was marked learned on the main list. I’m Fabulous, Dai Dai and Let It Out join the counts from 1 December, and No Stress from 2 December, when they were added to the list. The solid line is the actual count; the dashed line is a forecast if nothing is practised again.</p>
+</section>
+</main>
+<footer>Dance details link to BootStepper.</footer>
+<script src="js/chart.umd.min.js"></script>
+<script id="kay-chart-data" type="application/json">{"asof":"5 December 2026","today":"2026-12-05","todayIndex":5,"strongToday":19,"totalToday":25,"bandsToday":{"solid":19,"mid":5,"low":0,"none":1},"labels":["30 Nov","1 Dec","2 Dec","3 Dec","4 Dec","5 Dec","6 Dec","7 Dec","8 Dec","9 Dec","10 Dec","11 Dec","12 Dec","13 Dec","14 Dec","15 Dec","16 Dec","17 Dec","18 Dec","19 Dec","20 Dec","21 Dec","22 Dec","23 Dec","24 Dec","25 Dec","26 Dec","27 Dec","28 Dec","29 Dec","30 Dec","31 Dec","1 Jan","2 Jan"],"dates":["2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02"],"projected":[false,false,false,false,false,false,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"solid":[2,3,4,4,20,19,19,19,19,15,15,15,15,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"mid":[12,14,15,15,4,5,5,5,5,9,9,9,9,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23],"low":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"none":[2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"listSize":[16,19,20,20,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25],"solidNames":[["Shady","Somewhere With You"],["Can't Stop Won't Stop","Somewhere With You","I'm Fabulous!"],["Can't Stop Won't Stop","Somewhere With You","I'm Fabulous!","Dai Dai"],["Can't Stop Won't Stop","Somewhere With You","I'm Fabulous!","Dai Dai"],["Can't Stop Won't Stop","Infectious","Descarada","Shady","Cyber Drop","Fantasia Fusion","Edamame","In The Six","6's to 9's","Cherry Bottom Boom","Feet Don't Fail Me Now","Somewhere With You","I'm Fabulous!","Dai Dai","No Stress","Seaside","Sweet Portland Dreams","Everyone Needs a Hero","Feel Good Friday","TipToe"],["Can't Stop Won't Stop","Infectious","Descarada","Shady","Cyber Drop","Fantasia Fusion","Edamame","In The Six","6's to 9's","Cherry Bottom Boom","Feet Don't Fail Me Now","Somewhere With You","Dai Dai","No Stress","Seaside","Sweet Portland Dreams","Everyone Needs a Hero","Feel Good Friday","TipToe"],["Can't Stop Won't Stop","Infectious","Descarada","Shady","Cyber Drop","Fantasia Fusion","Edamame","In The Six","6's to 9's","Cherry Bottom Boom","Feet Don't Fail Me Now","Somewhere With You","Dai Dai","No Stress","Seaside","Sweet Portland Dreams","Everyone Needs a Hero","Feel Good Friday","TipToe"],["Can't Stop Won't Stop","Infectious","Descarada","Shady","Cyber Drop","Fantasia Fusion","Edamame","In The Six","6's to 9's","Cherry Bottom Boom","Feet Don't Fail Me Now","Somewhere With You","Dai Dai","No Stress","Seaside","Sweet Portland Dreams","Everyone Needs a Hero","Feel Good Friday","TipToe"],["Can't Stop Won't Stop","Infectious","Descarada","Shady","Cyber Drop","Fantasia Fusion","Edamame","In The Six","6's to 9's","Cherry Bottom Boom","Feet Don't Fail Me Now","Somewhere With You","Dai Dai","No Stress","Seaside","Sweet Portland Dreams","Everyone Needs a Hero","Feel Good Friday","TipToe"],["Can't Stop Won't Stop","Infectious","Descarada","Shady","Cyber Drop","Fantasia Fusion","In The Six","6's to 9's","Cherry Bottom Boom","Feet Don't Fail Me Now","Somewhere With You","No Stress","Sweet Portland Dreams","Everyone Needs a Hero","TipToe"],["Can't Stop Won't Stop","Infectious","Descarada","Shady","Cyber Drop","Fantasia Fusion","In The Six","6's to 9's","Cherry Bottom Boom","Feet Don't Fail Me Now","Somewhere With You","No Stress","Sweet Portland Dreams","Everyone Needs a Hero","TipToe"],["Can't Stop Won't Stop","Infectious","Descarada","Shady","Cyber Drop","Fantasia Fusion","In The Six","6's to 9's","Cherry Bottom Boom","Feet Don't Fail Me Now","Somewhere With You","No Stress","Sweet Portland Dreams","Everyone Needs a Hero","TipToe"],["Can't Stop Won't Stop","Infectious","Descarada","Shady","Cyber Drop","Fantasia Fusion","In The Six","6's to 9's","Cherry Bottom Boom","Feet Don't Fail Me Now","Somewhere With You","No Stress","Sweet Portland Dreams","Everyone Needs a Hero","TipToe"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"],["Everyone Needs a Hero"]],"reviewLabels":["30 Nov","1 Dec","2 Dec","3 Dec","4 Dec","5 Dec"],"reviewDates":["2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-05"],"reviewsPerDay":[0,0,0,0,19,0],"reviewStacks":{"Again":[0,0,0,0,0,0],"Hard":[0,0,0,0,4,0],"Good":[0,0,0,0,14,0],"Easy":[0,0,0,0,1,0]},"learnedPerDay":[0,1,2,0,0,0],"learnedEvents":[{"date":"2026-12-01","name":"Can't Stop Won't Stop"},{"date":"2026-12-02","name":"Dai Dai"},{"date":"2026-12-02","name":"Seaside"}],"ratingTotals":{"Again":0,"Hard":4,"Good":14,"Easy":1},"kayReviewCount":19,"upcoming":[{"name":"Dai Dai","score":92,"drop":"2026-12-09","drop_label":"9 Dec","days_left":4},{"name":"Edamame","score":92,"drop":"2026-12-09","drop_label":"9 Dec","days_left":4},{"name":"Feel Good Friday","score":92,"drop":"2026-12-09","drop_label":"9 Dec","days_left":4},{"name":"Seaside","score":92,"drop":"2026-12-09","drop_label":"9 Dec","days_left":4},{"name":"6's to 9's","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"Can't Stop Won't Stop","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"Cherry Bottom Boom","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"Cyber Drop","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"Descarada","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"Fantasia Fusion","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"Feet Don't Fail Me Now","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"In The Six","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"Infectious","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"No Stress","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"Shady","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"Somewhere With You","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"Sweet Portland Dreams","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"TipToe","score":95,"drop":"2026-12-13","drop_label":"13 Dec","days_left":8},{"name":"Everyone Needs a Hero","score":98,"drop":"2027-01-03","drop_label":"3 Jan","days_left":29}]}</script>
+<script>
+(function(){
+var ol=document.getElementById('list'),btns={pos:document.getElementById('b-pos'),hi:document.getElementById('b-hi'),lo:document.getElementById('b-lo')};
+function sort(k){var items=[].slice.call(ol.children);
+items.sort(function(a,b){var pa=+a.dataset.pos,pb=+b.dataset.pos,sa=+a.dataset.score,sb=+b.dataset.score;
+if(k==='pos')return pa-pb;
+if(sa<0&&sb>=0)return 1;if(sb<0&&sa>=0)return -1;
+return (k==='hi'?sb-sa:sa-sb)||pa-pb;});
+items.forEach(function(i){ol.appendChild(i)});
+for(var n in btns)btns[n].setAttribute('aria-pressed',n===k);}
+for(var n in btns)(function(n){btns[n].onclick=function(){sort(n)}})(n);
+
+var tabList=document.getElementById('tab-list');
+var tabProg=document.getElementById('tab-progress');
+var panelList=document.getElementById('panel-list');
+var panelProg=document.getElementById('panel-progress');
+var sortRow=document.getElementById('sort-row');
+function showTab(name){
+  var isList=name==='list';
+  tabList.setAttribute('aria-selected', isList ? 'true' : 'false');
+  tabProg.setAttribute('aria-selected', isList ? 'false' : 'true');
+  panelList.hidden=!isList;
+  panelProg.hidden=isList;
+  sortRow.hidden=!isList;
+  if(location.hash !== (isList ? '' : '#progress')){
+    history.replaceState(null, '', isList ? location.pathname + location.search : '#progress');
+  }
+  if(!isList) replayCharts();
+}
+tabList.addEventListener('click', function(){ showTab('list'); });
+tabProg.addEventListener('click', function(){ showTab('progress'); });
+tabList.addEventListener('keydown', tabKey);
+tabProg.addEventListener('keydown', tabKey);
+function tabKey(e){
+  if(e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
+  e.preventDefault();
+  var to = (e.target===tabList) ? tabProg : tabList;
+  to.focus();
+  showTab(to===tabList ? 'list' : 'progress');
+}
+
+var DATA=JSON.parse(document.getElementById('kay-chart-data').textContent);
+var charts=[];
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var COLORS={
+  solid:'#3dcc7a', mid:'#e8c25a', low:'#f14444', none:'#8a887c',
+  acc:'#ff8200', heading:'#faf8f1', mut:'#b7b5a6', grid:'#494842',
+  well:'#1a1813', ink:'#c3c1ba'
+};
+function anim(extraDelay){
+  if(reduce) return false;
+  return {
+    duration: 1100,
+    easing: 'easeOutQuart',
+    delay: function(ctx){
+      if(ctx.type!=='data') return 0;
+      return (extraDelay||0) + (ctx.dataIndex * 18);
+    }
+  };
+}
+function baseOptions(){
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { labels: { color: COLORS.ink, boxWidth: 12, padding: 16 } },
+      tooltip: {
+        backgroundColor: COLORS.well,
+        titleColor: COLORS.heading,
+        bodyColor: COLORS.ink,
+        borderColor: COLORS.grid,
+        borderWidth: 1
+      }
+    },
+    scales: {
+      x: {
+        ticks: { color: COLORS.mut, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 },
+        grid: { color: 'transparent' }
+      },
+      y: {
+        beginAtZero: true,
+        ticks: { color: COLORS.mut, precision: 0 },
+        grid: { color: COLORS.grid },
+        border: { color: COLORS.grid }
+      }
+    }
+  };
+}
+function namesFor(i){
+  var names = DATA.solidNames[i] || [];
+  return names.length ? names.join(', ') : 'None';
+}
+function buildCharts(){
+  charts.forEach(function(ch){ try{ ch.destroy(); }catch(e){} });
+  charts=[];
+  if(typeof Chart==='undefined') return;
+
+  var strongCtx=document.getElementById('c-strong');
+  var split=DATA.todayIndex;
+  var actual=DATA.solid.map(function(v,i){ return i<=split ? v : null; });
+  var forecast=DATA.solid.map(function(v,i){ return i>=split ? v : null; });
+  charts.push(new Chart(strongCtx, {
+    type: 'line',
+    data: {
+      labels: DATA.labels,
+      datasets: [
+        {
+          label: 'List size',
+          data: DATA.listSize,
+          borderColor: COLORS.mut,
+          backgroundColor: 'transparent',
+          borderDash: [2,4],
+          pointRadius: 0,
+          borderWidth: 1.5,
+          tension: 0
+        },
+        {
+          label: 'Solid dances',
+          data: actual,
+          borderColor: COLORS.solid,
+          backgroundColor: 'rgba(61,204,122,0.18)',
+          fill: true,
+          pointRadius: 3,
+          pointBackgroundColor: COLORS.solid,
+          borderWidth: 2.5,
+          tension: 0.15
+        },
+        {
+          label: 'If no further practice',
+          data: forecast,
+          borderColor: COLORS.solid,
+          backgroundColor: 'transparent',
+          borderDash: [6,4],
+          pointRadius: 3,
+          pointBackgroundColor: COLORS.well,
+          pointBorderColor: COLORS.solid,
+          borderWidth: 2.5,
+          tension: 0.15
+        }
+      ]
+    },
+    options: Object.assign(baseOptions(), {
+      animation: anim(0),
+      plugins: Object.assign(baseOptions().plugins, {
+        tooltip: Object.assign(baseOptions().plugins.tooltip, {
+          callbacks: {
+            afterBody: function(items){
+              if(!items.length) return '';
+              var i=items[0].dataIndex;
+              var tag = DATA.projected[i] ? 'Forecast' : 'Actual';
+              return tag + ': ' + namesFor(i);
+            }
+          }
+        })
+      }),
+      scales: Object.assign(baseOptions().scales, {
+        y: Object.assign(baseOptions().scales.y, {
+          title: { display: true, text: 'Number of dances', color: COLORS.mut },
+          suggestedMax: Math.max.apply(null, DATA.listSize)
+        })
+      })
+    })
+  }));
+
+  charts.push(new Chart(document.getElementById('c-states'), {
+    type: 'line',
+    data: {
+      labels: DATA.labels,
+      datasets: [
+        { label: 'Solid', data: DATA.solid, borderColor: COLORS.solid, backgroundColor: 'rgba(61,204,122,0.85)', fill: 'origin', pointRadius: 0, borderWidth: 1, tension: 0.15, stack: 's' },
+        { label: 'Getting there', data: DATA.mid, borderColor: COLORS.mid, backgroundColor: 'rgba(232,194,90,0.85)', fill: '-1', pointRadius: 0, borderWidth: 1, tension: 0.15, stack: 's' },
+        { label: 'Needs work', data: DATA.low, borderColor: COLORS.low, backgroundColor: 'rgba(241,68,68,0.85)', fill: '-1', pointRadius: 0, borderWidth: 1, tension: 0.15, stack: 's' },
+        { label: 'Not rated yet', data: DATA.none, borderColor: COLORS.none, backgroundColor: 'rgba(138,136,124,0.7)', fill: '-1', pointRadius: 0, borderWidth: 1, tension: 0.15, stack: 's' }
+      ]
+    },
+    options: Object.assign(baseOptions(), {
+      animation: anim(80),
+      scales: Object.assign(baseOptions().scales, {
+        y: Object.assign(baseOptions().scales.y, { stacked: true, title: { display: true, text: 'Number of dances', color: COLORS.mut } })
+      })
+    })
+  }));
+
+  var reviewDatasets=[];
+  if(DATA.kayReviewCount>0){
+    var rcolors={Again: COLORS.low, Hard: COLORS.mid, Good: COLORS.solid, Easy: COLORS.acc};
+    Object.keys(DATA.reviewStacks).forEach(function(key){
+      reviewDatasets.push({
+        label: 'Kay: ' + key,
+        data: DATA.reviewStacks[key],
+        backgroundColor: rcolors[key] || COLORS.acc,
+        stack: 'kay',
+        borderWidth: 0,
+        borderRadius: 3
+      });
+    });
+  }
+  reviewDatasets.push({
+    label: 'Marked learned',
+    data: DATA.learnedPerDay,
+    backgroundColor: COLORS.acc,
+    stack: 'learned',
+    borderWidth: 0,
+    borderRadius: 3
+  });
+  charts.push(new Chart(document.getElementById('c-reviews'), {
+    type: 'bar',
+    data: { labels: DATA.reviewLabels, datasets: reviewDatasets },
+    options: Object.assign(baseOptions(), {
+      animation: anim(0),
+      scales: Object.assign(baseOptions().scales, {
+        y: Object.assign(baseOptions().scales.y, { stacked: true, title: { display: true, text: 'Dances', color: COLORS.mut } })
+      })
+    })
+  }));
+
+  var ratingLabels=Object.keys(DATA.ratingTotals);
+  var ratingValues=ratingLabels.map(function(k){ return DATA.ratingTotals[k]; });
+  var ratingColors=ratingLabels.map(function(k){
+    return ({Again:COLORS.low, Hard:COLORS.mid, Good:COLORS.solid, Easy:COLORS.acc})[k] || COLORS.none;
+  });
+  var hasRatings=DATA.kayReviewCount>0;
+  charts.push(new Chart(document.getElementById('c-ratings'), {
+    type: 'doughnut',
+    data: {
+      labels: hasRatings ? ratingLabels : ['No Kay ratings yet'],
+      datasets: [{
+        data: hasRatings ? ratingValues : [1],
+        backgroundColor: hasRatings ? ratingColors : [COLORS.grid],
+        borderColor: COLORS.card || '#2e2e2b',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: reduce ? false : { animateRotate: true, animateScale: true, duration: 1200, easing: 'easeOutQuart' },
+      plugins: {
+        legend: { position: 'right', labels: { color: COLORS.ink, boxWidth: 12 } },
+        tooltip: { enabled: hasRatings, backgroundColor: COLORS.well, titleColor: COLORS.heading, bodyColor: COLORS.ink, borderColor: COLORS.grid, borderWidth: 1 }
+      }
+    }
+  }));
+
+  var up=DATA.upcoming;
+  charts.push(new Chart(document.getElementById('c-upcoming'), {
+    type: 'bar',
+    data: {
+      labels: up.map(function(x){ return x.name; }),
+      datasets: [{
+        label: 'Days still Solid',
+        data: up.map(function(x){ return x.days_left; }),
+        backgroundColor: COLORS.solid,
+        borderRadius: 4,
+        borderWidth: 0
+      }]
+    },
+    options: Object.assign(baseOptions(), {
+      indexAxis: 'y',
+      animation: reduce ? false : { duration: 1100, easing: 'easeOutQuart' },
+      plugins: Object.assign(baseOptions().plugins, {
+        legend: { display: false },
+        tooltip: Object.assign(baseOptions().plugins.tooltip, {
+          callbacks: {
+            label: function(item){
+              var row=up[item.dataIndex];
+              if(row.days_left===1) return 'Drops below Solid tomorrow';
+              if(row.days_left===0) return 'Drops below Solid today';
+              return 'Stays Solid for ' + row.days_left + ' more days (' + row.drop_label + ')';
+            }
+          }
+        })
+      }),
+      scales: {
+        x: { beginAtZero: true, ticks: { color: COLORS.mut, precision: 0 }, grid: { color: COLORS.grid }, title: { display: true, text: 'Days left', color: COLORS.mut } },
+        y: { ticks: { color: COLORS.heading }, grid: { color: 'transparent' } }
+      }
+    })
+  }));
+}
+function replayCharts(){
+  requestAnimationFrame(function(){
+    requestAnimationFrame(buildCharts);
+  });
+}
+if(location.hash==='#progress') showTab('progress');
+})();
+</script></body></html>
